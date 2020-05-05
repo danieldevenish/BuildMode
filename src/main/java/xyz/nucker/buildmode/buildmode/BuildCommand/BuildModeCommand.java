@@ -27,9 +27,9 @@ public class BuildModeCommand implements CommandExecutor {
                 if (args.length == 0) {
                     if (Arraylists.BuildModePlayers.contains(n)) {
                         Arraylists.BuildModePlayers.remove(n);
-                        n.sendMessage(ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString("buildmode-off")));
-                    } else {
                         n.sendMessage(ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString("buildmode-on")));
+                    } else {
+                        n.sendMessage(ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString("buildmode-off")));
                         Arraylists.BuildModePlayers.add(n);
                     }
 
@@ -37,12 +37,12 @@ public class BuildModeCommand implements CommandExecutor {
                     Player t = Bukkit.getPlayerExact(args[0]);
                     if(Arraylists.BuildModePlayers.contains(t)) {
                         Arraylists.BuildModePlayers.remove(t);
-                        t.sendMessage(ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString("buildmode-disabled-by-other") + " " + n.getDisplayName()));
-                        n.sendMessage(ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString("buildmode-disabled-for-other") + " " + t.getDisplayName()));
+                        t.sendMessage(ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString("buildmode-disabled-by-other")));
+                        t.sendMessage(ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString("buildmode-disabled-for-other")));
                     }else{
                         Arraylists.BuildModePlayers.add(t);
-                        t.sendMessage(ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString("buildmode-enabled-by-other" + " " + n.getDisplayName())));
-                        n.sendMessage(ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString("buildmode-enabled-for-other") +" " + t.getDisplayName()));
+                        t.sendMessage(ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString("buildmode-disabled-by-other")));
+                        n.sendMessage(ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString("buildmode-disabled-for-other")));
                     }
 
 

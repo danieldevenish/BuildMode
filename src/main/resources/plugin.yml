@@ -12,3 +12,6 @@ commands:
     aliases: [togglebuild, buildmode, togglebuildmode , tbuild, toggleb, togglebm, b, tb, tbm]
     usage: /<command>
     permission: buildmode.build
+  buildmodeplugin:
+    description: Gives info about the plugin.
+    aliases: [bmp]
