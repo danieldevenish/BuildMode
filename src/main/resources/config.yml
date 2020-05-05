@@ -1,0 +1,18 @@
+#BuildMode By Nucker
+#
+#GitHub:
+#SpigotMC:
+#MC-Market:
+#Discord Support Server:
+#If you have any questions or need help, please create an issue on Github, use the Wiki on the GitHub or join my Discord Support Server.
+
+buildmode-on-join: true
+
+buildmode-on: '&bBuild Mode has been &aEnabled.'
+buildmode-off: '&bBuild Mode has been &cDisabled'
+buildmode-message: '&cBuild mode is disabled'
+buildmode-on-join-message: '&b&lYou have joined with BuildMode &a&lEnabled.'
+buildmode-enabled-by-other: '&bYour build mode has been enabled by'
+buildmode-disabled-by-other: '&bYour build mode has been disabled by'
+buildmode-enabled-for-other: '&bYou have enabled buildmode for'
+buildmode-disabled-for-other: '&byou have disabled buildmode for'

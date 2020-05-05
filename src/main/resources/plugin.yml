@@ -1,0 +1,14 @@
+name: BuildMode
+version: ${project.version}
+main: xyz.nucker.buildmode.buildmode.BuildMode
+prefix: BuildMode
+load: STARTUP
+authors: [Nucker]
+description: A Build Plugin For Your Staff
+website: github.com/NuckerTheDev/BuildMode
+commands:
+  build:
+    description: Toggle of and on Build Mode
+    aliases: [togglebuild, buildmode, togglebuildmode , tbuild, toggleb, togglebm, b, tb, tbm]
+    usage: /<command>
+    permission: buildmode.build
