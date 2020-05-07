@@ -7,12 +7,14 @@
 #If you have any questions or need help, please create an issue on Github, use the Wiki on the GitHub or join my Discord Support Server.
 
 buildmode-on-join: true
+nobuild-on-join: false
+
 
 buildmode-on: '&eBuild Mode has been &aEnabled.'
 buildmode-off: '&eBuild Mode has been &cDisabled'
 buildmode-message: '&cBuild mode is disabled'
 buildmode-on-join-message: '&e&lYou have joined with BuildMode &a&lEnabled.'
 buildmode-enabled-by-other: '&eYour build mode has been &aenabled&e by an admin.'
-buildmode-disabled-by-other: '&eYour build mode has been &cdisabled&e by an admin'
+buildmode-disabled-by-other: '&eYour build mode has been &cdisabled&e by <Player>'
 buildmode-enabled-for-other: '&eYou have &aenabled&e buildmode for another player'
 buildmode-disabled-for-other: '&eYou have &cdisabled&e buildmode for another player'

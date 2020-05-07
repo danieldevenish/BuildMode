@@ -37,8 +37,8 @@ public class BuildModeCommand implements CommandExecutor {
                     Player t = Bukkit.getPlayerExact(args[0]);
                     if(Arraylists.BuildModePlayers.contains(t)) {
                         Arraylists.BuildModePlayers.remove(t);
-                        t.sendMessage(ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString("buildmode-disabled-by-other")));
-                        t.sendMessage(ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString("buildmode-disabled-for-other")));
+                        t.sendMessage(ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString("buildmode-enabled-by-other").replace("<Player>", n.getDisplayName())));
+                        t.sendMessage(ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString("buildmode-enabled-for-other")));
                     }else{
                         Arraylists.BuildModePlayers.add(t);
                         t.sendMessage(ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString("buildmode-disabled-by-other")));

@@ -25,6 +25,8 @@ public class BuildModeJoin implements Listener {
             Arraylists.BuildModePlayers.remove(n);
             n.sendMessage(ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString("buildmode-on-join-message")));
         }else{
+
+
             }
         }
     }
