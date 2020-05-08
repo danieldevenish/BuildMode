@@ -7,8 +7,7 @@
 #If you have any questions or need help, please create an issue on Github, use the Wiki on the GitHub or join my Discord Support Server.
 
 buildmode-on-join: true
-nobuild-on-join: false
-
+safe-anti-build: true
 
 buildmode-on: '&eBuild Mode has been &aEnabled.'
 buildmode-off: '&eBuild Mode has been &cDisabled'
