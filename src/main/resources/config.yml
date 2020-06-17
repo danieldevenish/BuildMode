@@ -6,11 +6,12 @@
 #Discord Support Server:
 #If you have any questions or need help, please create an issue on Github, use the Wiki on the GitHub or join my Discord Support Server.
 
+#If false it will disable buildmode on join
 buildmode-on-join: true
-safe-anti-build: true
 
-buildmode-on: '&eBuild Mode has been &aEnabled.'
-buildmode-off: '&eBuild Mode has been &cDisabled'
+
+buildmode-enabled: '&eBuild Mode has been &aEnabled.'
+buildmode-disabled: '&eBuild Mode has been &cDisabled'
 buildmode-message: '&cBuild mode is disabled'
 buildmode-on-join-message: '&e&lYou have joined with BuildMode &a&lEnabled.'
 buildmode-enabled-by-other: '&eYour build mode has been &aenabled&e by an admin.'
