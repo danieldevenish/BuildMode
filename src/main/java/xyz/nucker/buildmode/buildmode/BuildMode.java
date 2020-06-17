@@ -1,10 +1,14 @@
 package xyz.nucker.buildmode.buildmode;
 
+import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.plugin.java.JavaPlugin;
 import xyz.nucker.buildmode.buildmode.BuildModeCommand.BuildModeBreak;
 import xyz.nucker.buildmode.buildmode.BuildModeCommand.BuildModeCommand;
 import xyz.nucker.buildmode.buildmode.BuildModeCommand.BuildModePlace;
+import xyz.nucker.buildmode.buildmode.OfflinePlayerProfiles.JoinEvent;
+
+import java.util.logging.Logger;
 
 public final class BuildMode extends JavaPlugin {
 
@@ -16,6 +20,7 @@ public final class BuildMode extends JavaPlugin {
         getCommand("build").setExecutor(new BuildModeCommand());
         getServer().getPluginManager().registerEvents(new BuildModePlace(), this);
         getServer().getPluginManager().registerEvents(new BuildModeBreak(), this);
+        getServer().getPluginManager().registerEvents(new JoinEvent(), this);
     }
 
     @Override

@@ -8,13 +8,8 @@
 
 #If false it will disable buildmode on join
 buildmode-on-join: true
-
-
 buildmode-enabled: '&eBuild Mode has been &aEnabled.'
 buildmode-disabled: '&eBuild Mode has been &cDisabled'
 buildmode-message: '&cBuild mode is disabled'
-buildmode-on-join-message: '&e&lYou have joined with BuildMode &a&lEnabled.'
-buildmode-enabled-by-other: '&eYour build mode has been &aenabled&e by an admin.'
-buildmode-disabled-by-other: '&eYour build mode has been &cdisabled&e by <Player>'
-buildmode-enabled-for-other: '&eYou have &aenabled&e buildmode for another player'
-buildmode-disabled-for-other: '&eYou have &cdisabled&e buildmode for another player'
+buildmode-on-join-message: '&e&lYou have joined with BuildMode &a&lEnabled'
+no-buildmode-on-join-message: '&e&lYou have joined with BuildMode &c&lDisabled'
