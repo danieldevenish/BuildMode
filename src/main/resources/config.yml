@@ -13,3 +13,12 @@ buildmode-disabled: '&eBuild Mode has been &cDisabled'
 buildmode-message: '&cBuild mode is disabled'
 buildmode-on-join-message: '&e&lYou have joined with BuildMode &a&lEnabled'
 no-buildmode-on-join-message: '&e&lYou have joined with BuildMode &c&lDisabled'
+
+#Messages for when you do /buildmode <player>
+buildmode-on-for-target: "&eYou &aenabled &ebuild mode for <target>"
+buildmode-off-for-target: "&eYou &cdisabled &ebuildmode for <target>"
+buildmode-on-from-player: "&e&lYou build mode was enabled by <player>"
+buildmode-off-from-player: "&e&lYour build mode was disabled by <player>"
+
+
+reload-message: '&aPlugin was reloaded'

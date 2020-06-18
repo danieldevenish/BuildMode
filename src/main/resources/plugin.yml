@@ -5,13 +5,10 @@ prefix: BuildMode
 load: STARTUP
 authors: [Nucker]
 description: A Build Plugin For Your Staff
-website: github.com/NuckerTheDev/BuildMode
+website: nucker.xtz
 commands:
   build:
     description: Toggle of and on Build Mode
     aliases: [togglebuild, buildmode, togglebuildmode , tbuild, toggleb, togglebm, b, tb, tbm]
-    usage: /<command>
-    permission: buildmode.build
-  buildmodeplugin:
-    description: Gives info about the plugin.
-    aliases: [bmp]
+    usage: /<command> (player)/(reload)
+    permission: buildmode.command
