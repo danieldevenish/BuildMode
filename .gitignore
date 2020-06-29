@@ -1,0 +1,7 @@
+# Default ignored files
+/shelf/
+/.idea/workspace.xml
+target/
+BuildMode.iml
+BuildMode-1.0.jar
+.idea/

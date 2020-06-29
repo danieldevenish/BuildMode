@@ -1,5 +1,6 @@
 package xyz.nucker.buildmode.buildmode.OfflinePlayerProfiles;
 
+import com.sun.org.apache.xpath.internal.operations.Mod;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
@@ -17,10 +18,10 @@ public class JoinEvent implements Listener {
     @EventHandler
     public void onJoin(PlayerJoinEvent e) {
         if(plugin.getConfig().getBoolean("buildmode-on-join", true)) {
-            e.getPlayer().sendMessage(msg("buildmode-on-join-message"));
-            log("thingy");
+            e.getPlayer().sendMessage(msg(plugin.getConfig().getString("buildmode-on-join-message")));
+            ModeManager.buildModePlayers.remove(e.getPlayer().getUniqueId());
         }else {
-            ModeManager.buildModePlayers.remove(e.getPlayer().getUniqueId().toString());
+            ModeManager.buildModePlayers.add(e.getPlayer().getUniqueId().toString());
             e.getPlayer().sendMessage(msg(plugin.getConfig().getString("no-buildmode-on-join-message")));
         }
     }

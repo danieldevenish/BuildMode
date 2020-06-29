@@ -18,55 +18,51 @@ public class BuildModeCommand implements CommandExecutor {
     Plugin plugin = BuildMode.getPlugin(BuildMode.class);
 
 
-
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (sender instanceof Player) {
             Player p = (Player) sender;
-            if (p.hasPermission("buildmode.command")) {
-                if(args.length < 0) {
-                    if (!ModeManager.buildModePlayers.contains(p.getUniqueId().toString())) {
-                        ModeManager.buildModePlayers.add(p.getUniqueId().toString());
-                        p.sendMessage(msg(plugin.getConfig().getString("buildmode-enabled")));
+                    if (args.length == 0) {
+                        if (p.hasPermission("buildmode.command")) {
+                        if (ModeManager.buildModePlayers.contains(p.getUniqueId().toString())) {
+                            ModeManager.buildModePlayers.remove(p.getUniqueId().toString());
+                            p.sendMessage(msg(plugin.getConfig().getString("buildmode-enabled")));
+                        } else {
+                            ModeManager.buildModePlayers.add(p.getUniqueId().toString());
+                            p.sendMessage(msg(plugin.getConfig().getString("buildmode-disabled")));
+                        }
+                    } else if (args.length == 1)    {
+                        if(args[1] != null) {
+                            Player t = Bukkit.getPlayerExact(args[1]);
+                        if (p.hasPermission("buildmode.other")) {
+                            if (!ModeManager.buildModePlayers.contains(t.getUniqueId().toString())) {
+                                ModeManager.buildModePlayers.remove(t.getUniqueId().toString());
+                                p.sendMessage(msg(plugin.getConfig().getString("buildmode-on-for-target")
+                                        .replace("<target>", t.getDisplayName())
+                                        .replace("<player>", t.getDisplayName())
+                                ));
+                                t.sendMessage(msg(plugin.getConfig().getString("buildmode-on-from-player")
+                                        .replace("<target>", t.getDisplayName())
+                                        .replace("<player>", p.getDisplayName())
+                                ));
+                            } else {
+                                ModeManager.buildModePlayers.add(t.getUniqueId().toString());
+                                p.sendMessage(msg(plugin.getConfig().getString("buildmode-off-for-target")
+                                        .replace("<target>", t.getDisplayName())
+                                        .replace("<player>", t.getDisplayName())
+                                ));
+                                t.sendMessage(msg(plugin.getConfig().getString("buildmode-off-from-player")
+                                        .replace("<target>", t.getDisplayName())
+                                        .replace("<player>", p.getDisplayName())
+                                ));
+                            }
+                        }
                     } else {
-                        ModeManager.buildModePlayers.add(p.getUniqueId().toString());
-                        p.sendMessage(msg(plugin.getConfig().getString("buildmode-disabled")));
-                    }
-                }else if(args.length == 0 && args[0].equalsIgnoreCase("reload")) {
-                    if(p.hasPermission("buildmode.reload")) {
-                        plugin.reloadConfig();
-                        p.sendMessage(msg(plugin.getConfig().getString("reload-message")));
-                    }
-                }else if(args.length == 0) {
-                    if(p.hasPermission("buildmode.other")) {
-                    Player t = Bukkit.getPlayerExact(args[0]);
-                    if(!ModeManager.buildModePlayers.contains(t.getUniqueId().toString())) {
-                        ModeManager.buildModePlayers.remove(t.getUniqueId().toString());
-                        p.sendMessage(msg(plugin.getConfig().getString("buildmode-on-for-target")
-                                .replace("<target>", t.getDisplayName())
-                                .replace("<player>", t.getDisplayName())
-                        ));
-                        t.sendMessage(msg(plugin.getConfig().getString("buildmode-on-from-player")
-                        .replace("<target>", t.getDisplayName())
-                        .replace("<player>", p.getDisplayName())
-                        ));
-                    }else {
-                        ModeManager.buildModePlayers.add(t.getUniqueId().toString());
-                        p.sendMessage(msg(plugin.getConfig().getString("buildmode-off-for-target")
-                                .replace("<target>", t.getDisplayName())
-                                .replace("<player>", t.getDisplayName())
-                        ));
-                        t.sendMessage(msg(plugin.getConfig().getString("buildmode-off-from-player")
-                                .replace("<target>", t.getDisplayName())
-                                .replace("<player>", p.getDisplayName())
-                        ));
+                        p.sendMessage(command.getUsage());
                     }
                     }
-                }else {
-                    p.sendMessage(command.getUsage());
                 }
             }
-        }
         return true;
+        }
     }
-}
