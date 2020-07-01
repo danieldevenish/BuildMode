@@ -38,38 +38,41 @@ public class BuildModeCommand implements CommandExecutor {
                 }else {
                     p.sendMessage(msg(plugin.getConfig().getString("permission-message")));
                 }
-            }else if (args.length == 1){
-                    Player target = Bukkit.getPlayerExact(args[1]);
-                    if(target != null) {
-                        if(p.hasPermission(msg(plugin.getConfig().getString("permission-message")))) {
-                            if (ModeManager.buildModePlayers.contains(target.getUniqueId())) {
-                                ModeManager.buildModePlayers.remove(target.getUniqueId());
-                                target.sendMessage(msg(plugin.getConfig().getString("buildmode-on-from-player")
-                                        .replace("<target>", target.getDisplayName())
-                                        .replace("<player>", p.getDisplayName())
-                                ));
-                                p.sendMessage(msg(plugin.getConfig().getString("buildmode-on-for-target")
-                                        .replace("<target>", target.getDisplayName())
-                                        .replace("<player>", p.getDisplayName())
-                                ));
-                            } else {
-                                ModeManager.buildModePlayers.add(p.getUniqueId());
-                                target.sendMessage(msg(plugin.getConfig().getString("buildmode-off-from-player")
-                                        .replace("<target>", target.getDisplayName())
-                                        .replace("<player>", p.getDisplayName())
-                                ));
-                                p.sendMessage(msg(plugin.getConfig().getString("buildmode-off-for-target")
-                                        .replace("<target>", target.getDisplayName())
-                                        .replace("<player>", p.getDisplayName())
-                                ));
-                            }
-                        }else {
-                            p.sendMessage(msg(plugin.getConfig().getString("permission-message")));
+            }else if (args.length == 1) {
+                Player target = Bukkit.getPlayerExact(args[0]);
+                if (target != null) {
+                    if (p.hasPermission(msg(plugin.getConfig().getString("permission-message")))) {
+                        if (ModeManager.buildModePlayers.contains(target.getUniqueId())) {
+                            ModeManager.buildModePlayers.remove(target.getUniqueId());
+                            target.sendMessage(msg(plugin.getConfig().getString("buildmode-on-from-player")
+                                    .replace("<target>", target.getDisplayName())
+                                    .replace("<player>", p.getDisplayName())
+                            ));
+                            p.sendMessage(msg(plugin.getConfig().getString("buildmode-on-for-target")
+                                    .replace("<target>", target.getDisplayName())
+                                    .replace("<player>", p.getDisplayName())
+                            ));
+                        } else {
+                            ModeManager.buildModePlayers.add(p.getUniqueId());
+                            target.sendMessage(msg(plugin.getConfig().getString("buildmode-off-from-player")
+                                    .replace("<target>", target.getDisplayName())
+                                    .replace("<player>", p.getDisplayName())
+                            ));
+                            p.sendMessage(msg(plugin.getConfig().getString("buildmode-off-for-target")
+                                    .replace("<target>", target.getDisplayName())
+                                    .replace("<player>", p.getDisplayName())
+                            ));
                         }
-                    }else {
-                        p.sendMessage(msg(plugin.getConfig().getString("not-online-message")
-                                .replace("<target>", target.getDisplayName())
-                                .replace("<player>", p.getDisplayName())));
+                    } else {
+                        p.sendMessage(msg(plugin.getConfig().getString("permission-message")));
+                    }
+                } else if (args[0].equalsIgnoreCase("reload")) {
+                    plugin.reloadConfig();
+                    p.sendMessage(msg(plugin.getConfig().getString("reload-message")));
+                } else {
+                    p.sendMessage(msg(plugin.getConfig().getString("not-online-message")
+                            .replace("<target>", target.getDisplayName())
+                            .replace("<player>", p.getDisplayName())));
                 }
             }
         }else {

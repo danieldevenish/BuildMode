@@ -31,6 +31,6 @@ public final class BuildMode extends JavaPlugin {
         return ChatColor.translateAlternateColorCodes('&', string);
     }
     public static void log(String string) {
-        Bukkit.getConsoleSender().sendMessage(ChatColor.translateAlternateColorCodes('7', string));
+        Bukkit.getConsoleSender().sendMessage(ChatColor.translateAlternateColorCodes('&', string));
     }
 }
