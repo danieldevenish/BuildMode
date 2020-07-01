@@ -7,6 +7,7 @@
 #If you have any questions or need help, please create an issue on Github, use the Wiki on the GitHub or join my Discord Support Server.
 
 #If false it will disable buildmode on join
+#Require "buildmode-on-join" perm
 buildmode-on-join: true
 buildmode-enabled: '&eBuild Mode has been &aEnabled.'
 buildmode-disabled: '&eBuild Mode has been &cDisabled'

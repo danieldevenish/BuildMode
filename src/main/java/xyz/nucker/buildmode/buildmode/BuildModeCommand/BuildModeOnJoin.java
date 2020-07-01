@@ -1,4 +1,4 @@
-package xyz.nucker.buildmode.buildmode.OfflinePlayerProfiles;
+package xyz.nucker.buildmode.buildmode.BuildModeCommand;
 
 import com.sun.org.apache.xpath.internal.operations.Mod;
 import org.bukkit.event.EventHandler;
@@ -11,18 +11,22 @@ import xyz.nucker.buildmode.buildmode.ModeManager;
 import static xyz.nucker.buildmode.buildmode.BuildMode.log;
 import static xyz.nucker.buildmode.buildmode.BuildMode.msg;
 
-public class JoinEvent implements Listener {
+public class BuildModeOnJoin implements Listener {
 
     Plugin plugin = BuildMode.getPlugin(BuildMode.class);
 
     @EventHandler
     public void onJoin(PlayerJoinEvent e) {
         if(plugin.getConfig().getBoolean("buildmode-on-join", true)) {
-            e.getPlayer().sendMessage(msg(plugin.getConfig().getString("buildmode-on-join-message")));
-            ModeManager.buildModePlayers.remove(e.getPlayer().getUniqueId());
+            if(e.getPlayer().hasPermission("buildmode-on-join")) {
+                e.getPlayer().sendMessage(msg(plugin.getConfig().getString("buildmode-on-join-message")));
+                ModeManager.buildModePlayers.remove(e.getPlayer().getUniqueId());
+            }
         }else {
-            ModeManager.buildModePlayers.add(e.getPlayer().getUniqueId());
-            e.getPlayer().sendMessage(msg(plugin.getConfig().getString("no-buildmode-on-join-message")));
+            if (e.getPlayer().hasPermission("buildmode-on-join")) {
+                ModeManager.buildModePlayers.add(e.getPlayer().getUniqueId());
+                e.getPlayer().sendMessage(msg(plugin.getConfig().getString("no-buildmode-on-join-message")));
+            }
         }
     }
 }
