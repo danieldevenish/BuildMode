@@ -17,7 +17,7 @@ public class BuildModePlace implements Listener {
     @EventHandler
     public void onPlace(BlockPlaceEvent e){
         Player p = (Player) e.getPlayer();
-        if(ModeManager.buildModePlayers.contains(p.getUniqueId().toString())) {
+        if(ModeManager.buildModePlayers.contains(p.getUniqueId())) {
             e.setCancelled(true);
             p.sendMessage(msg(plugin.getConfig().getString("buildmode-message")));
         }

@@ -5,6 +5,6 @@ import java.util.UUID;
 
 public class ModeManager {
 
-    public static ArrayList<String> buildModePlayers = new ArrayList<>();
+    public static ArrayList<UUID> buildModePlayers = new ArrayList<>();
 
 }

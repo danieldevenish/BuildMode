@@ -21,7 +21,7 @@ public class JoinEvent implements Listener {
             e.getPlayer().sendMessage(msg(plugin.getConfig().getString("buildmode-on-join-message")));
             ModeManager.buildModePlayers.remove(e.getPlayer().getUniqueId());
         }else {
-            ModeManager.buildModePlayers.add(e.getPlayer().getUniqueId().toString());
+            ModeManager.buildModePlayers.add(e.getPlayer().getUniqueId());
             e.getPlayer().sendMessage(msg(plugin.getConfig().getString("no-buildmode-on-join-message")));
         }
     }

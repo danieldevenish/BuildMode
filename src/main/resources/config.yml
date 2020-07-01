@@ -21,4 +21,6 @@ buildmode-on-from-player: "&e&lYou build mode was enabled by <player>"
 buildmode-off-from-player: "&e&lYour build mode was disabled by <player>"
 
 
+permission-message: "&cYou do not have permission"
+not-online-message: "&cPlayer <target> is not online"
 reload-message: '&aPlugin was reloaded'
