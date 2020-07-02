@@ -11,7 +11,7 @@
 
     <name>BuildMode</name>
 
-    <description>A Build Plugin For Your Staff</description>
+    <description>Toggle the feature of Building</description>
     <properties>
         <java.version>1.8</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

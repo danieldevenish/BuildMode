@@ -6,14 +6,17 @@
 #Discord Support Server:
 #If you have any questions or need help, please create an issue on Github, use the Wiki on the GitHub or join my Discord Support Server.
 
-#If false it will disable buildmode on join
-#Require "buildmode-on-join" perm
-buildmode-on-join: true
+#Depending on what mode this is set to, the player will have buildmode enabled/disabled when they join
+#ENABLED means buildmode will be enabled when they join
+#DISABLED means buildmode will be disabled when they join
+#NONE means it will be set to what it was when they last logged in
+#Requires "buildmode-on-join" perm
+buildmode-on-join-setting: "NONE"
 buildmode-enabled: '&eBuild Mode has been &aEnabled.'
 buildmode-disabled: '&eBuild Mode has been &cDisabled'
 buildmode-message: '&cBuild mode is disabled'
-buildmode-on-join-message: '&e&lYou have joined with BuildMode &a&lEnabled'
-no-buildmode-on-join-message: '&e&lYou have joined with BuildMode &c&lDisabled'
+buildmode-on-join-message: '&e&lYou have joined with BuildMode &a&lenabled'
+no-buildmode-on-join-message: '&e&lYou have joined with BuildMode &c&ldisabled'
 
 #Messages for when you do /buildmode <player>
 buildmode-on-for-target: "&eYou &aenabled &ebuild mode for <target>"

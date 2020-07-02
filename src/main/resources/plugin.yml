@@ -1,11 +1,11 @@
 name: BuildMode
 version: ${project.version}
-main: xyz.nucker.buildmode.buildmode.BuildMode
-prefix: BuildMode
+main: xyz.nucker.buildmode.BuildMode
+prefix: ${project.name}
 load: STARTUP
 authors: [Nucker]
-description: A Build Plugin For Your Staff
-website: nucker.xtz
+description: ${project.description}
+website: nucker.xyz
 commands:
   build:
     description: Toggle of and on Build Mode
